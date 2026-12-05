@@ -51,20 +51,16 @@ const config: StorybookConfig = {
   managerHead: (head) => `${head}${managerAnalyticsHead}`,
   previewHead: (head) => `${head}${previewAnalyticsHead}`,
   stories: stories,
-  addons: [
-    'storybook-addon-accessibility-checker',
-    {
-      name: '@storybook/addon-docs',
-      options: {
-        mdxPluginOptions: {
-          mdxCompileOptions: {
-            remarkPlugins: [remarkGfm],
-          },
+  addons: ['storybook-addon-accessibility-checker', {
+    name: '@storybook/addon-docs',
+    options: {
+      mdxPluginOptions: {
+        mdxCompileOptions: {
+          remarkPlugins: [remarkGfm],
         },
       },
     },
-    '@storybook/addon-links',
-  ],
+  }, '@storybook/addon-links', getAbsolutePath("@visual-check/storybook-addon")],
   features: {
     interactions: false, // disable Interactions tab
   },

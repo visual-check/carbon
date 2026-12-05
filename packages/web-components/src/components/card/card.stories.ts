@@ -1,3 +1,4 @@
+import { visualCheck } from '../../../.storybook/visual-check';
 /**
  * Copyright IBM Corp. 2026
  *
@@ -1526,3 +1527,6 @@ export const WithVideo = {
     </cds-grid>
   `,
 };
+
+// visual-check trial (visual-check#230)
+WithVideo.parameters = { ...WithVideo.parameters, ...visualCheck({ masks: { media: { selector: "iframe, video" } } }) }; // preview-card--with-video

@@ -377,10 +377,16 @@ const decorators = [
   },
 ];
 
+// visual-check 0.2.3: skip the accessibility checker's scan before each capture (visual-check#266)
+const isVisualCheck =
+  typeof navigator !== 'undefined' &&
+  navigator.userAgent.includes('StorybookTestRunner');
+
 const preview = {
   parameters,
   decorators,
   globalTypes,
+  ...(isVisualCheck ? { initialGlobals: { a11y: { manual: true } } } : {}),
   tags: ['autodocs'],
 };
 

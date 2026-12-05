@@ -26,7 +26,9 @@
     "telemetry:config": "lerna run telemetry:config",
     "test": "cross-env BABEL_ENV=test jest",
     "test:scss-generator": "cross-env BABEL_ENV=test NODE_OPTIONS=--experimental-vm-modules jest --runTestsByPath packages/scss-generator/__tests__/scss-test.js --runInBand --testPathIgnorePatterns=packages/web-components/ --collectCoverage --collectCoverageFrom='packages/scss-generator/src/**/*.js' --coverageDirectory=coverage/scss-generator --coveragePathIgnorePatterns=packages/web-components/",
-    "test:e2e": "cross-env BABEL_ENV=test jest -c jest.e2e.config.js"
+    "test:e2e": "cross-env BABEL_ENV=test jest -c jest.e2e.config.js",
+    "visual:check": "visual-check test",
+    "visual:update": "visual-check update"
   },
   "resolutions": {
     "@types/react": "~19.3.0",
@@ -40,7 +42,8 @@
     "@octokit/rest": "^22.0.0",
     "immutable": "^5.1.8",
     "tar@7.5.20": "7.5.24",
-    "vite@5.0.10": "6.4.6"
+    "vite@5.0.10": "6.4.6",
+    "fallow-type-aware": "link:./.no-fallow-type-aware"
   },
   "devDependencies": {
     "@babel/core": "^8.0.0",
@@ -64,6 +67,8 @@
     "@testing-library/user-event": "^14.4.3",
     "@types/prop-types": "^15.7.13",
     "@types/react-is": "^19.0.0",
+    "@visual-check/chromium": "158.0.0",
+    "@visual-check/cli": "0.2.3",
     "accessibility-checker": "4.0.35",
     "cross-env": "^10.0.0",
     "cross-spawn": "^8.0.0",

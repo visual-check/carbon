@@ -260,3 +260,8 @@ export const Preview = {
   decorators,
 };
 export const tags = ['autodocs'];
+
+// visual-check 0.2.3: skip the accessibility checker's scan before each capture (visual-check#266)
+export const initialGlobals = navigator.userAgent.includes('StorybookTestRunner')
+  ? { a11y: { manual: true } }
+  : {};
