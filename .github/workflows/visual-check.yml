@@ -1,0 +1,41 @@
+name: Visual check
+
+on:
+  pull_request:
+  push:
+    branches: [visual-check-trial]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: yarn install --immutable
+        env:
+          YARN_ENABLE_HARDENED_MODE: 0
+      - run: yarn build
+      - run: yarn workspace @carbon/react storybook:build --output-dir "$RUNNER_TEMP/storybooks/react"
+      - run: yarn workspace @carbon/web-components storybook:build --output-dir "$RUNNER_TEMP/storybooks/web-components"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: storybooks
+          path: ${{ runner.temp }}/storybooks
+
+  visual-check:
+    needs: build
+    uses: visual-check/action/.github/workflows/test.yml@v1
+    with:
+      shards: 3
+      artifact: storybooks
+      setup: |
+        export YARN_ENABLE_HARDENED_MODE=0
+        yarn install --immutable
+        yarn dlx http-server "$RUNNER_TEMP/storybooks/react" -p 3011 -a 127.0.0.1 --silent &
+        yarn dlx http-server "$RUNNER_TEMP/storybooks/web-components" -p 6011 -a 127.0.0.1 --silent &
+        yarn dlx wait-on tcp:127.0.0.1:3011 tcp:127.0.0.1:6011
