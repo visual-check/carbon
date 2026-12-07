@@ -1,3 +1,5 @@
+import { screen } from 'storybook/test';
+import { visualCheck } from '../../../.storybook/visual-check';
 /**
  * Copyright IBM Corp. 2016, 2026
  *
@@ -277,3 +279,14 @@ WithRenderPageSelect.parameters = {
     exclude: ['renderPageSelect'],
   },
 };
+
+// visual-check trial (visual-check#230)
+TooltipHover.parameters = {
+  ...TooltipHover.parameters,
+  // chromatic: { delay: 100 } becomes a wait hook, as visual-check's "Coming from Chromatic" page shows
+  ...visualCheck({
+    wait: async () => {
+      await screen.findByRole('tooltip', undefined, { timeout: 5000 });
+    },
+  }),
+}; // components-pagination--tooltip-hover

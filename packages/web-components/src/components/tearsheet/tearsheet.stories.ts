@@ -1,3 +1,4 @@
+import { visualCheck } from '../../../.storybook/visual-check';
 /**
  *
  * Copyright IBM Corp. 2026
@@ -640,3 +641,15 @@ const meta = {
 };
 
 export default meta;
+
+// visual-check field trial rerun (visual-check#230): two focus moves race after the tearsheet opens, as the wait-hook
+// docs' "When two focus moves race" describes, so the hook waits past both timers and moves the focus itself.
+Default.parameters = {
+  ...Default.parameters,
+  ...visualCheck({
+    wait: async ({ canvasElement }) => {
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      canvasElement.querySelector<HTMLElement>('#input1')?.focus();
+    },
+  }),
+};
