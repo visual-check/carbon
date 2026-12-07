@@ -70,7 +70,9 @@
     "test:updateSnapshots": "yarn test --update-snapshots",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "wca": "web-component-analyzer analyze src --outFile custom-elements.json && node tasks/wca-deprecation.mjs",
-    "telemetry:config": "npx -y @ibm/telemetry-js-config-generator generate --wc --id 8cf8b3b8-a121-47d3-9eec-e4bea0ff23f5 --endpoint https://www-api.ibm.com/ibm-telemetry/v1/metrics --files ./src/components"
+    "telemetry:config": "npx -y @ibm/telemetry-js-config-generator generate --wc --id 8cf8b3b8-a121-47d3-9eec-e4bea0ff23f5 --endpoint https://www-api.ibm.com/ibm-telemetry/v1/metrics --files ./src/components",
+    "visual:check": "yarn run -T visual-check test --storybook web-components",
+    "visual:update": "yarn run -T visual-check update --storybook web-components"
   },
   "dependencies": {
     "@carbon/icon-helpers": "10.47.0",
@@ -98,6 +100,8 @@
     "@storybook/web-components-vite": "^10.3.5",
     "@types/lodash-es": "^4.17.5",
     "@types/node": "^24.0.0",
+    "@visual-check/storybook": "0.2.5",
+    "@visual-check/storybook-addon": "0.2.5",
     "@web/test-runner": "^1.0.0",
     "@web/test-runner-commands": "^1.0.0",
     "@web/test-runner-playwright": "^1.0.0",

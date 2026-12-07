@@ -63,19 +63,16 @@ const config: StorybookConfig = {
   // `head` contains manager-head.html/preview-head.html
   managerHead: (head) => `${head}${managerAnalyticsHead}`,
   previewHead: (head) => `${head}${previewAnalyticsHead}`,
-  addons: [
-    'storybook-addon-accessibility-checker',
-    {
-      name: '@storybook/addon-docs',
-      options: {
-        mdxPluginOptions: {
-          mdxCompileOptions: {
-            remarkPlugins: [remarkGfm],
-          },
+  addons: ['storybook-addon-accessibility-checker', {
+    name: '@storybook/addon-docs',
+    options: {
+      mdxPluginOptions: {
+        mdxCompileOptions: {
+          remarkPlugins: [remarkGfm],
         },
       },
     },
-  ],
+  }, '@visual-check/storybook-addon'],
   core: {
     builder: '@storybook/builder-vite',
   },

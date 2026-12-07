@@ -1,0 +1,28 @@
+{
+  "cli": {
+    "command": [
+      "yarn",
+      "exec",
+      "visual-check"
+    ],
+    "cwd": "../../.."
+  },
+  "storybooks": {
+    "react": {
+      "command": [
+        "yarn",
+        "run",
+        "storybook"
+      ],
+      "cwd": "../../../packages/react"
+    },
+    "web-components": {
+      "command": [
+        "yarn",
+        "run",
+        "storybook"
+      ],
+      "cwd": "../../../packages/web-components"
+    }
+  }
+}
