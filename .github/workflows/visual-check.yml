@@ -1,6 +1,7 @@
 name: Visual check
 
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [visual-check-rerun-0.2.5]

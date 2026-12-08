@@ -2,6 +2,7 @@
 name: Visual check flakiness
 
 on:
+  workflow_dispatch:
   push:
     branches: [visual-check-rerun-0.2.5-flaky]
 
